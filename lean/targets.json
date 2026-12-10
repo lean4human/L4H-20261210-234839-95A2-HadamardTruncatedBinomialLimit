@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-234839-95A2-HadamardTruncatedBinomialLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that there exists an entire function $H\\colon\\mathbb{C}\\to\\mathbb{C}$ satisfying the two conditions below and that, for every such $H$ and every $x\\in\\mathbb{C}$, \n\n$$\\lim_{n\\to\\infty} \\exp\\bigl((x+1)\\log n\\bigr)\\sum_{k=0}^{n}\\frac{(-1)^k}{n+k}\\binom{x}{k}=H(x+1).$$",
+          "title": "Ulgenes’s truncated binomial limit for the Hadamard gamma function",
+          "value": "The finite sums with a cutoff that grows with the index recover the Hadamard factorial function at every complex parameter."
+        },
+        "zh": {
+          "statement": "证明存在满足下列两个条件的整函数 $H\\colon\\mathbb{C}\\to\\mathbb{C}$，并证明对每个这样的 $H$ 和每个 $x\\in\\mathbb{C}$，都有\n\n$$\\lim_{n\\to\\infty} \\exp\\bigl((x+1)\\log n\\bigr)\\sum_{k=0}^{n}\\frac{(-1)^k}{n+k}\\binom{x}{k}=H(x+1).$$",
+          "title": "Ulgenes 关于 Hadamard 伽马函数的截断二项式极限猜想",
+          "value": "随指标增长的有限截断和在每个复参数处都收敛到 Hadamard 阶乘函数的相应取值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Ulgenes"
+        ],
+        "locator": "OEIS A398064, fourth paragraph of the Formula field and first paragraph of the Comments field.",
+        "path": "README.md",
+        "prior_credit": "Jacques Hadamard introduced the classical entire factorial interpolation. David Ulgenes posed the finite truncation limit. The Trureturing project gives a Lean proof of existence and pointwise convergence on the complex plane.",
+        "revision": "8120462fd49e67657c9276d646041d5e52cc96a6",
+        "sha256": "8f05a6095ff7e8b5d016c9285c92d0b66cb10a415cb7ee236bacfdd4bb4498a3"
+      },
+      "state": "preparing",
+      "target_digest": "194cb1c7fab5aab7502b138bf482103e53fa8bf6aad80fe5d3a4d54042b0abb5"
+    }
+  }
 }
