@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that there exists an entire function $H\\colon\\mathbb{C}\\to\\mathbb{C}$ satisfying the two conditions below",
+      "id": "entire-existence",
+      "lean_fragment": "        ((-1 : ℂ) ^ k / ((n : ℂ) + (k : ℂ))) * Ring.choose x k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The function satisfies $H(m+1)=m!$ for every integer $m\\ge 0$.",
+      "id": "factorial-interpolation",
+      "lean_fragment": "      (∀ m : ℕ, H ((m : ℂ) + 1) = (m.factorial : ℂ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $y\\in\\mathbb C$ outside the positive integers it satisfies\n\n$$H(y)=\\frac{\\psi(1-y/2)-\\psi((1-y)/2)}{2\\,\\Gamma(1-y)}.$$",
+      "id": "digamma-quotient",
+      "lean_fragment": "      ∀ y : ℂ, (∀ m : ℕ, y ≠ (m : ℂ) + 1) →\n        H y = (digamma (1 - y / 2) - digamma ((1 - y) / 2)) /",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\Gamma$ is the gamma function and $\\psi(z)=\\Gamma'(z)/\\Gamma(z)$ is the digamma function.",
+      "id": "digamma-definition",
+      "lean_fragment": "  let digamma := fun z : ℂ => deriv Complex.Gamma z / Complex.Gamma z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ tends to infinity through positive integers, $\\log n$ is the real logarithm",
+      "id": "positive-index-real-power",
+      "lean_fragment": "          (2 * Complex.Gamma (1 - y))\n  let truncation := fun (x : ℂ) (n : ℕ) =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\binom{x}{k}=\\frac{\\prod_{j=0}^{k-1}(x-j)}{k!}, \\qquad \\binom{x}{0}=1.$$",
+      "id": "generalized-binomial",
+      "lean_fragment": "    Complex.exp ((x + 1) * (Real.log (n : ℝ) : ℂ)) *\n      (Finset.sum (Finset.range (n + 1)) fun k =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that, for every such $H$ and every $x\\in\\mathbb{C}$, \n\n$$\\lim_{n\\to\\infty} \\exp\\bigl((x+1)\\log n\\bigr)\\sum_{k=0}^{n}\\frac{(-1)^k}{n+k}\\binom{x}{k}=H(x+1).$$",
+      "id": "pointwise-limit",
+      "lean_fragment": "  (∃ H : ℂ → ℂ, isHadamard H) ∧\n    ∀ H : ℂ → ℂ, isHadamard H →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8120462fd49e67657c9276d646041d5e52cc96a6",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asserts that the specified entire interpolation exists. It then requires pointwise convergence for every such interpolation and every complex parameter. The normalization uses the real logarithm of the positive integer index, and the last term is included.",
+      "credit": "David Ulgenes proposed the finite truncation limit in OEIS A398064. Jacques Hadamard introduced the classical entire factorial interpolation. The Trureturing proof appears as Theorem 1.4 of the blueprint.",
+      "motivation": "Ulgenes asked whether a growing finite sum of alternating generalized binomial terms recovers the classical Hadamard factorial function. The question concerns the value of this limit at every complex parameter.",
+      "statement": "Prove that there exists an entire function $H\\colon\\mathbb{C}\\to\\mathbb{C}$ satisfying the two conditions below and that, for every such $H$ and every $x\\in\\mathbb{C}$, \n\n$$\\lim_{n\\to\\infty} \\exp\\bigl((x+1)\\log n\\bigr)\\sum_{k=0}^{n}\\frac{(-1)^k}{n+k}\\binom{x}{k}=H(x+1).$$",
+      "title": "Ulgenes’s truncated binomial limit for the Hadamard gamma function"
+    },
+    "zh": {
+      "contribution": "形式命题首先断言指定的整函数插值存在，再要求对每个满足条件的插值和每个复参数都逐点收敛。归一化的复幂使用正整数指标的实对数，求和包括最后一项。",
+      "credit": "有限截断极限由 David Ulgenes 在 OEIS A398064 中提出。经典整函数阶乘插值由 Jacques Hadamard 引入。Trureturing 的形式化证明见 Blueprint 定理 1.4。",
+      "motivation": "David Ulgenes 在 OEIS 中提出，随指标增长的有限交错广义二项和是否收敛到经典 Hadamard 阶乘函数的相应取值。猜想要求在每个复参数处确定这一极限。",
+      "statement": "证明存在满足下列两个条件的整函数 $H\\colon\\mathbb{C}\\to\\mathbb{C}$，并证明对每个这样的 $H$ 和每个 $x\\in\\mathbb{C}$，都有\n\n$$\\lim_{n\\to\\infty} \\exp\\bigl((x+1)\\log n\\bigr)\\sum_{k=0}^{n}\\frac{(-1)^k}{n+k}\\binom{x}{k}=H(x+1).$$",
+      "title": "Ulgenes 关于 Hadamard 伽马函数的截断二项式极限猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-234839-95A2-HadamardTruncatedBinomialLimit",
+  "review_scope": {
+    "boundary_cases": "The interpolation covers the positive-integer locations of the excluded quotient. For every positive sequence index the finite sum contains both endpoints. The natural atTop limit ignores index zero.",
+    "correspondence": {
+      "conclusion": "The statement requires existence of an admissible function and pointwise convergence to its value at the parameter plus one for every admissible function and every complex parameter.",
+      "correspondence": "The frozen manuscript and Lean use the same inclusive finite cutoff, alternating sign, positive-index real logarithm, and limiting value. The two sides of the source equality are displayed in reverse order.",
+      "definitions": "Blueprint Definitions 1.1 and 1.2 specify the entire interpolation via factorial values and the digamma quotient, and fix the positive-base power and generalized binomial coefficient.",
+      "hypotheses": "The interpolation is complex differentiable everywhere, agrees with factorial at the positive integers, and has the specified quotient at every other complex argument.",
+      "reviewer": "site-review-twDkvSMoBzQucbFrWuybTvRp4rbhQ1pLvsGUj4V46sQ",
+      "scope": "The OEIS conjecture leaves the parameter domain implicit. Blueprint Definition 1.3 fixes the all-complex reading and the existence conjunct. The quarter value illustrates the chosen function. The following infinite-cutoff sentence records a separate Euler representation.",
+      "source_statement": "David Ulgenes poses the growing finite truncation limit in OEIS A398064, Formula paragraph four. Comments paragraph one identifies the entire factorial interpolation."
+    },
+    "dependencies": "The frozen declaration imports Mathlib. The identical proposition is proved in Trureturing Blueprint Theorem 1.4, using the fixed formal result and the Mathlib logarithmic-derivative definition.",
+    "domains": "The function and the free parameter are complex. The interpolation index is natural, and the logarithm of the positive sequence index is real before the complex coercion.",
+    "nonvacuity": "The first conjunct requires an entire witness with both specifying conditions, giving an instance of the universal convergence clause.",
+    "preparer": "site-publication-8120462fd49e67657c9276d646041d5e52cc96a6",
+    "reviewer": "site-review-twDkvSMoBzQucbFrWuybTvRp4rbhQ1pLvsGUj4V46sQ",
+    "source_sha256": "8f05a6095ff7e8b5d016c9285c92d0b66cb10a415cb7ee236bacfdd4bb4498a3",
+    "target_digest": "194cb1c7fab5aab7502b138bf482103e53fa8bf6aad80fe5d3a4d54042b0abb5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Ulgenes"
+    ],
+    "locator": "OEIS A398064, fourth paragraph of the Formula field and first paragraph of the Comments field.",
+    "path": "README.md",
+    "prior_credit": "Jacques Hadamard introduced the classical entire factorial interpolation. David Ulgenes posed the finite truncation limit. The Trureturing project gives a Lean proof of existence and pointwise convergence on the complex plane.",
+    "revision": "8120462fd49e67657c9276d646041d5e52cc96a6",
+    "sha256": "8f05a6095ff7e8b5d016c9285c92d0b66cb10a415cb7ee236bacfdd4bb4498a3"
+  },
+  "source_digest": "8f05a6095ff7e8b5d016c9285c92d0b66cb10a415cb7ee236bacfdd4bb4498a3",
+  "sources": {
+    "README.md": {
+      "sha256": "8f05a6095ff7e8b5d016c9285c92d0b66cb10a415cb7ee236bacfdd4bb4498a3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let digamma := fun z : ℂ => deriv Complex.Gamma z / Complex.Gamma z\n  let isHadamard := fun H : ℂ → ℂ =>\n    Differentiable ℂ H ∧\n      (∀ m : ℕ, H ((m : ℂ) + 1) = (m.factorial : ℂ)) ∧\n      ∀ y : ℂ, (∀ m : ℕ, y ≠ (m : ℂ) + 1) →\n        H y = (digamma (1 - y / 2) - digamma ((1 - y) / 2)) /\n          (2 * Complex.Gamma (1 - y))\n  let truncation := fun (x : ℂ) (n : ℕ) =>\n    Complex.exp ((x + 1) * (Real.log (n : ℝ) : ℂ)) *\n      (Finset.sum (Finset.range (n + 1)) fun k =>\n        ((-1 : ℂ) ^ k / ((n : ℂ) + (k : ℂ))) * Ring.choose x k)\n  (∃ H : ℂ → ℂ, isHadamard H) ∧\n    ∀ H : ℂ → ℂ, isHadamard H →\n      ∀ x : ℂ, Filter.Tendsto (truncation x) Filter.atTop (nhds (H (x + 1)))\n",
+    "state": "preparing",
+    "target_digest": "194cb1c7fab5aab7502b138bf482103e53fa8bf6aad80fe5d3a4d54042b0abb5"
+  },
+  "target_id": "proposition"
+}
